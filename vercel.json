@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.vainngogensolutions.com" }],
+      "destination": "https://vainngogensolutions.com/:path*",
+      "permanent": true
+    },
+    { "source": "/about", "destination": "/about-us", "permanent": true },
+    { "source": "/about/", "destination": "/about-us", "permanent": true }
+  ]
+}

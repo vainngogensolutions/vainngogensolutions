@@ -1,0 +1,41 @@
+@use 'sass:list';
+@use 'sass:map';
+@use './variables' as tokens;
+
+// Bundle family, size, weight, and line height from the shared type scale.
+@mixin type-style($style, $weight: null, $family: null) {
+  $settings: map.get(tokens.$type-scale, $style);
+
+  @if $settings == null {
+    @error 'Unknown type style `#{$style}`. Add it to $type-scale in _variables.scss.';
+  }
+
+  $resolved-family: tokens.$font-family-primary;
+  $resolved-weight: list.nth($settings, 3);
+
+  @if $family != null {
+    $resolved-family: $family;
+  }
+
+  @if $weight != null {
+    $resolved-weight: $weight;
+  }
+
+  font-family: $resolved-family;
+  font-size: list.nth($settings, 1);
+  line-height: list.nth($settings, 2);
+  font-weight: $resolved-weight;
+}
+
+// Opt-in utility classes for layouts that do not need component-specific rules.
+.type-h1 { @include type-style(h1, $family: tokens.$font-family-heading); }
+.type-h2 { @include type-style(h2, $family: tokens.$font-family-heading); }
+.type-h3 { @include type-style(h3, $family: tokens.$font-family-heading); }
+.type-h4 { @include type-style(h4, $family: tokens.$font-family-heading); }
+.type-h5 { @include type-style(h5, $family: tokens.$font-family-heading); }
+.type-h6 { @include type-style(h6, $family: tokens.$font-family-heading); }
+.type-body-lg { @include type-style(body-lg); }
+.type-body-md { @include type-style(body-md); }
+.type-body-sm { @include type-style(body-sm); }
+.type-caption { @include type-style(caption); }
+.type-monospace { font-family: tokens.$font-family-monospace; }

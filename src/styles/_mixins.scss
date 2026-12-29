@@ -1,0 +1,45 @@
+@use 'sass:map';
+@use './variables' as tokens;
+
+// Apply a named mobile, tablet, or desktop breakpoint and its larger range.
+@mixin respond-to($breakpoint) {
+  $minimum: map.get(tokens.$breakpoints, $breakpoint);
+
+  @if $minimum == null {
+    @error 'Unknown breakpoint `#{$breakpoint}`. Use mobile, tablet, or desktop.';
+  }
+
+  @media (min-width: $minimum) {
+    @content;
+  }
+}
+
+// Center content with either Flexbox or CSS Grid.
+@mixin center-content($display: flex) {
+  display: $display;
+
+  @if $display == grid {
+    place-items: center;
+  } @else {
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// Keep a single line of text within its available width.
+@mixin truncate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Reusable, token-based elevation for cards and controls.
+@mixin elevation($level: 1) {
+  @if $level == 1 {
+    box-shadow: tokens.$shadow-level-1;
+  } @else if $level == 2 {
+    box-shadow: tokens.$shadow-level-2;
+  } @else {
+    @error 'Unknown elevation `#{$level}`. Use level 1 or 2.';
+  }
+}

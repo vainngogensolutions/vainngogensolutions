@@ -1,0 +1,140 @@
+@use './styles/variables' as tokens;
+@use './styles/mixins' as mixins;
+@use './styles/typography' as type;
+
+// Expose the Sass palette as CSS custom properties for runtime theming as well.
+:root {
+  --color-primary: #{tokens.$color-primary};
+  --color-secondary: #{tokens.$color-secondary};
+  --color-accent: #{tokens.$color-accent};
+  --color-accent-strong: #{tokens.$color-accent-strong};
+  --color-success: #{tokens.$color-success};
+  --color-warning: #{tokens.$color-warning};
+  --color-error: #{tokens.$color-error};
+  --color-neutral-950: #{tokens.$color-neutral-950};
+  --color-neutral-900: #{tokens.$color-neutral-900};
+  --color-neutral-800: #{tokens.$color-neutral-800};
+  --color-neutral-700: #{tokens.$color-neutral-700};
+  --color-neutral-600: #{tokens.$color-neutral-600};
+  --color-neutral-500: #{tokens.$color-neutral-500};
+  --color-neutral-400: #{tokens.$color-neutral-400};
+  --color-neutral-300: #{tokens.$color-neutral-300};
+  --color-neutral-200: #{tokens.$color-neutral-200};
+  --color-neutral-100: #{tokens.$color-neutral-100};
+  --font-family-primary: #{tokens.$font-family-primary};
+  --font-family-heading: #{tokens.$font-family-heading};
+  --font-family-monospace: #{tokens.$font-family-monospace};
+  --bg: #{tokens.$color-neutral-100};
+  --teal: #{tokens.$color-primary};
+  --line: rgba(16, 24, 40, .12);
+  color: tokens.$color-neutral-950;
+  background-color: tokens.$color-neutral-100;
+}
+
+// Apply the logo palette to the existing page components.
+body { color: tokens.$color-neutral-950; background-color: tokens.$color-neutral-100; }
+.site-header { background: rgba(255, 255, 255, .92); border-bottom-color: rgba(16, 24, 40, .1); }
+.nav-links > a { color: tokens.$color-neutral-700; }
+.nav-links > a:hover, .footer-links a:hover { color: tokens.$color-primary; }
+.nav-contact { color: tokens.$color-primary; border-color: rgba(7, 86, 165, .32); }
+.nav-contact:hover { background: rgba(7, 86, 165, .06); border-color: tokens.$color-primary; }
+.hero-grid, .contact-grid { background-image: linear-gradient(rgba(7, 86, 165, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(7, 86, 165, .045) 1px, transparent 1px); }
+.orb-one { background: rgba(7, 86, 165, .1); }
+.orb-two { background: rgba(230, 83, 10, .08); }
+.eyebrow { color: tokens.$color-neutral-600; }
+.status-dot, .caption-dot { background: tokens.$color-accent; box-shadow: 0 0 12px rgba(230, 83, 10, .35); }
+.hero h1, .section-heading h2, .approach-copy h2, .tech-heading h2, .contact-content h2 { color: tokens.$color-neutral-950; }
+.hero h1 span, .section-heading h2 span, .approach-copy h2 span, .tech-heading h2 span, .contact-content h2 span { color: tokens.$color-accent; }
+.hero-description, .section-heading-note p, .tech-heading > p, .approach-intro { color: tokens.$color-neutral-600; }
+.button-primary { color: #fff; background: tokens.$color-primary; }
+.button-primary:hover { box-shadow: 0 .5rem 1.875rem rgba(7, 86, 165, .22); }
+.text-link { color: tokens.$color-primary; }
+.text-link:hover { color: tokens.$color-accent; }
+.hero-proof p, .proof-stat small { color: tokens.$color-neutral-600; }
+.hero-proof p strong, .proof-stat strong { color: tokens.$color-neutral-900; }
+.proof-avatars span { border-color: #fff; background: tokens.$color-secondary; color: tokens.$color-neutral-700; }
+.proof-avatars span:nth-child(2), .proof-avatars span:nth-child(3) { background: #e7edf5; }
+.proof-avatars span:nth-child(4) { background: #fff0e8; color: tokens.$color-accent; }
+.proof-stat strong span, .eyebrow-line { color: tokens.$color-primary; background-color: tokens.$color-primary; }
+.orbit { border-color: rgba(7, 86, 165, .16); }
+.core-node { border-color: rgba(7, 86, 165, .34); background: radial-gradient(circle, #e6f1fc 0%, #fff 70%); }
+.core-inner { color: tokens.$color-primary; border-color: rgba(7, 86, 165, .18); background: #f6faff; }
+.node { border-color: rgba(7, 86, 165, .15); background: rgba(255, 255, 255, .92); color: tokens.$color-neutral-800; box-shadow: 0 .625rem 1.875rem rgba(16, 24, 40, .1); }
+.node svg, .node-cloud svg, .node-shield svg, .node-data svg { color: tokens.$color-primary; }
+.visual-caption, .visual-code { color: tokens.$color-neutral-600; }
+.hero-bottom { color: tokens.$color-neutral-500; }
+.hero-bottom a, .hero-index { color: tokens.$color-neutral-700; }
+.hero-index i { color: tokens.$color-neutral-400; }
+.trust-strip { background: #f7f9fc; }
+.trust-label { color: tokens.$color-neutral-600; }
+.trust-logos { color: tokens.$color-neutral-700; }
+.trust-logos svg { color: tokens.$color-primary; }
+.logo-light { color: tokens.$color-neutral-600; }
+.service-card { @include mixins.elevation(1); border-color: rgba(16, 24, 40, .12); background: #fff; }
+.service-card:hover { background: #f8fbff; }
+.service-number { color: tokens.$color-neutral-500; }
+.service-icon { color: tokens.$color-primary; background: rgba(7, 86, 165, .06); border-color: rgba(7, 86, 165, .14); }
+.service-card > p { color: tokens.$color-neutral-600; }
+.service-tags span { border-color: rgba(16, 24, 40, .1); color: tokens.$color-neutral-600; }
+.service-arrow { color: tokens.$color-primary; }
+.ring { border-color: rgba(7, 86, 165, .15); }
+.ring-2 { border-color: rgba(7, 86, 165, .24); }
+.ring-3 { border-color: rgba(230, 83, 10, .24); }
+.ring-core { color: tokens.$color-accent; border-color: rgba(230, 83, 10, .3); background: radial-gradient(circle, #fff0e7, #fff 75%); box-shadow: 0 0 4.375rem rgba(230, 83, 10, .12); }
+.ring-label, .ring-coord { color: tokens.$color-neutral-600; }
+.approach-intro, .approach-point p { color: tokens.$color-neutral-600; }
+.approach-point h3 { color: tokens.$color-neutral-900; }
+.point-icon { border-color: rgba(7, 86, 165, .28); color: tokens.$color-primary; }
+.tech-filter button { color: tokens.$color-neutral-600; border-color: rgba(16, 24, 40, .14); }
+.tech-filter button:hover, .tech-filter .filter-active { color: tokens.$color-primary; border-color: rgba(7, 86, 165, .42); background: rgba(7, 86, 165, .05); }
+.tech-item { border-color: rgba(16, 24, 40, .12); background: #fff; }
+.tech-item:hover { border-color: rgba(7, 86, 165, .3); background: #f8fbff; }
+.tech-icon { color: tokens.$color-primary; border-color: rgba(7, 86, 165, .12); background: #f4f8fd; }
+.tech-item small { color: tokens.$color-neutral-600; }
+.tech-item small span, .tech-note-mark { color: tokens.$color-accent; }
+.tech-arrow { color: tokens.$color-neutral-500; }
+.tech-note { border-color: rgba(16, 24, 40, .18); }
+.tech-note p { color: tokens.$color-neutral-600; }
+.tech-note a { color: tokens.$color-primary; }
+.contact-section { background: radial-gradient(ellipse at 50% 110%, rgba(7, 86, 165, .1), transparent 58%), #f7f9fc; }
+.contact-content > p { color: tokens.$color-neutral-600; }
+.contact-decoration, .contact-decoration-core { color: rgba(7, 86, 165, .1); }
+.contact-footnote { color: tokens.$color-neutral-600; }
+.footer-main > p, .footer-links a { color: tokens.$color-neutral-600; }
+.footer-email { color: tokens.$color-primary; }
+.footer-email svg, .footer-heart { color: tokens.$color-accent; }
+.footer-bottom { color: tokens.$color-neutral-600; }
+.footer-bottom > a { color: tokens.$color-primary; }
+.menu-toggle { color: tokens.$color-primary; }
+.nav-links .mobile-contact { border-color: rgba(7, 86, 165, .32); }
+
+@media (max-width: 40.625rem) {
+  .nav-links { background: rgba(255, 255, 255, .98); border-bottom-color: rgba(16, 24, 40, .12); }
+  .nav-links > a { border-bottom-color: rgba(16, 24, 40, .1); }
+}
+
+// Existing UI components can adopt shared typography tokens.
+.service-card h3 {
+  @include type.type-style(body-lg, $weight: 600);
+}
+
+// Usage example: apply design tokens and mixins to a reusable card component.
+.design-system-example {
+  @include mixins.center-content;
+  @include mixins.elevation(2);
+
+  gap: tokens.$space-4;
+  padding: tokens.$space-6;
+  border-radius: tokens.$radius-card;
+  background-color: tokens.$color-secondary;
+  color: tokens.$color-neutral-900;
+
+  &__title {
+    @include type.type-style(h4, $family: tokens.$font-family-heading);
+    @include mixins.truncate-text;
+  }
+
+  @include mixins.respond-to(tablet) {
+    padding: tokens.$space-8;
+  }
+}
